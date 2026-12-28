@@ -1,0 +1,16 @@
+use college_db;
+select count(*) as total_no_students from students ;
+select count(percentage) as percentage_available from students ;
+select max(percentage),min(percentage),avg(percentage) from students;
+select count(*) as total_courses,sum(credits) as total_credits from courses;
+select max(marks),min(marks) from enrollments;
+select department,count(*) as total_students from students group by department;
+select city,count(*) as total_students from students group by city;
+select department,avg(percentage)  from students group by department;
+select department,gender,count(gender) from students group by gender,department;
+select admission_year,count(*) as total_students from students group by admission_year order by admission_year desc;
+select course_id,avg(marks) as average_marks from enrollments group by course_id;
+select student_id,count(course_id) from enrollments group by student_id having count(course_id) >=2;
+select city,count(*) from students group by city having count(*) >=6;
+select department ,avg(percentage) from students where admission_year >= 2022 group by department having avg(percentage) >= 75;
+select course_id,count(*)  as total_enrollments from enrollments where marks >=  80 group by course_id having count(*) >=3;
